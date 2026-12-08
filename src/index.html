@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="AI-Powered Business Operations Platform">
+  <title>Business Operations Platform</title>
+
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <a href="#dashboard" class="brand">
+      Business Operations Platform
+    </a>
+  </header>
+
+  <!-- NAVIGATION -->
+  <nav class="main-nav" aria-label="Main navigation">
+    <a href="#dashboard">Dashboard</a>
+    <a href="#sign-in">Sign In</a>
+    <a href="#new-request">New Request</a>
+    <a href="#requests">Requests</a>
+    <a href="#users">Users</a>
+  </nav>
+
+  <main class="page-shell">
+
+    <!-- DEMO SIGN IN -->
+    <section id="sign-in">
+      <h1>Demo Sign In</h1>
+
+      <form class="sign-in-form">
+        <div class="form-field">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+          >
+        </div>
+
+        <button type="button">Demo Sign In</button>
+      </form>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard">
+      <h1>Dashboard</h1>
+
+      <div class="summary-grid">
+
+        <article class="summary-card">
+          <h2>Open</h2>
+          <p class="metric">8</p>
+        </article>
+
+        <article class="summary-card">
+          <h2>In Progress</h2>
+          <p class="metric">4</p>
+        </article>
+
+        <article class="summary-card">
+          <h2>Completed</h2>
+          <p class="metric">12</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- NEW REQUEST FORM -->
+    <section id="new-request">
+      <h1>New Request</h1>
+
+      <form id="request-form" class="request-form">
+
+        <div class="form-field">
+          <label for="title">Request Title</label>
+          <input
+            type="text"
+            id="title"
+            name="title"
+            placeholder="Enter request title"
+            required
+          >
+        </div>
+
+        <div class="form-field">
+          <label for="category">Category</label>
+          <select id="category" name="category" required>
+            <option value="">Select category</option>
+            <option value="Purchase">Purchase</option>
+            <option value="Maintenance">Maintenance</option>
+            <option value="Operations">Operations</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="priority">Priority</label>
+          <select id="priority" name="priority" required>
+            <option value="">Select priority</option>
+            <option value="Low">Low</option>
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label for="description">Description</label>
+          <textarea
+            id="description"
+            name="description"
+            placeholder="Describe your request"
+            required
+          ></textarea>
+        </div>
+
+        <button type="submit">Submit Request</button>
+
+        <p id="form-message" aria-live="polite"></p>
+
+      </form>
+    </section>
+
+    <!-- REQUESTS TABLE -->
+    <section id="requests">
+      <h1>Requests</h1>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Request ID</th>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Priority</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>REQ-001</td>
+              <td>Laptop Accessory</td>
+              <td>Purchase</td>
+              <td>High</td>
+              <td>
+                <span class="status status-open">Open</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>REQ-002</td>
+              <td>Office Repair</td>
+              <td>Maintenance</td>
+              <td>Medium</td>
+              <td>
+                <span class="status status-progress">In Progress</span>
+              </td>
+            </tr>
+
+            <tr>
+              <td>REQ-003</td>
+              <td>Software Access</td>
+              <td>Operations</td>
+              <td>Low</td>
+              <td>
+                <span class="status status-completed">Completed</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- USERS TABLE -->
+    <section id="users">
+      <h1>Users</h1>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Access</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            <tr>
+              <td>Asha Rao</td>
+              <td>asha@example.com</td>
+              <td>Employee</td>
+              <td>Active</td>
+            </tr>
+
+            <tr>
+              <td>Ravi Shah</td>
+              <td>ravi@example.com</td>
+              <td>Manager</td>
+              <td>Active</td>
+            </tr>
+
+            <tr>
+              <td>Priya Patil</td>
+              <td>priya@example.com</td>
+              <td>Admin</td>
+              <td>Active</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>AI-Powered Business Operations Platform</p>
+    <p>Class 4 - CSS3 and Responsive Design</p>
+  </footer>
+
+  <script src="../js/app.js"></script>
+
+</body>
+</html>
