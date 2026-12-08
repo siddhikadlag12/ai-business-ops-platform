@@ -1,4 +1,3 @@
-
 # AI-Powered Business Operations Platform
 
 ## Purpose
@@ -17,7 +16,7 @@ A beginner-friendly prototype for tracking business operations requests.
 | Add name | Product Owner |
 
 ## Current Class
-Class 7 - Backend Models, Services & Validation
+Class 8 - Backend Routing & Controllers
 
 ## Backend Architecture
 
@@ -46,6 +45,10 @@ ai-business-ops-platform/
 │   ├── src/
 │   │   ├── main/
 │   │   │   ├── java/com/example/operations_api/
+│   │   │   │   ├── controller/
+│   │   │   │   │   ├── RequestController.java
+│   │   │   │   │   ├── CreateRequest.java
+│   │   │   │   │   └── UpdateRequest.java
 │   │   │   │   ├── model/
 │   │   │   │   │   ├── User.java
 │   │   │   │   │   └── OperationsRequest.java
@@ -95,11 +98,11 @@ cd backend
 
 #### Model Classes
 - `User.java`: Stores user ID, name, email, and role.
-- `OperationsRequest.java`: Stores request details, priority, status, and requester.
+- `OperationsRequest.java`: Stores request ID, title, category, priority, status, and requester.
 
 #### Service Classes
 - `UserService.java`: Lists users and finds users by ID.
-- `RequestService.java`: Lists requests and creates new requests.
+- `RequestService.java`: Lists, finds, creates, updates, and deletes operations requests.
 
 #### Validation
 - Title, category, and priority are required.
@@ -114,16 +117,54 @@ cd backend
 - Failures: 0
 - Errors: 0
 
-#### Current Scope
-- Services use in-memory ArrayLists.
-- Data is not persisted after application restart.
-- HTTP routes and controllers will be implemented in Class 8.
-- Database integration, authentication, and AI services are planned for later classes.
+### Class 8: Backend Routing and Controllers
+
+#### Controller and DTO Classes
+- `RequestController.java`: Exposes REST API endpoints for request management.
+- `CreateRequest.java`: DTO record for creating requests.
+- `UpdateRequest.java`: DTO record for updating requests.
+
+#### REST API Endpoints
+
+| HTTP Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/requests` | Retrieve all requests |
+| GET | `/api/requests/{id}` | Retrieve a request by ID |
+| POST | `/api/requests` | Create a new request |
+| PUT | `/api/requests/{id}` | Update an existing request |
+| DELETE | `/api/requests/{id}` | Delete a request |
+| GET | `/api/health` | Check backend health |
+
+#### HTTP Status Codes
+- `200 OK`: Successful retrieval, update, or deletion.
+- `201 Created`: Request successfully created.
+- `400 Bad Request`: Invalid request data.
+- `404 Not Found`: Requested resource does not exist.
+- `500 Internal Server Error`: Unexpected server error.
+
+#### API Testing
+Endpoints were tested using Git Bash and `curl`.
+
+Verified scenarios:
+- Retrieve all requests.
+- Retrieve an existing request.
+- Handle a request with an unknown ID.
+- Create a new request.
+- Reject a request with a blank title.
+- Update an existing request.
+- Handle an update with an unknown ID.
+- Reject an invalid priority.
+- Delete an existing request.
+- Verify that a deleted request cannot be retrieved.
+- Verify that the health endpoint remains operational.
+
+All 11 verification checks passed.
 
 ### Overall Current Scope
 
-The Spring Boot backend runs independently from the existing frontend prototype.
-
-The frontend form is not yet connected to the backend.
-
-Database integration, authentication, and AI services are planned for later classes.
+- The Spring Boot backend runs independently from the existing frontend prototype.
+- REST API CRUD endpoints are implemented for operations requests.
+- Request data is stored in in-memory ArrayLists.
+- Data is not persisted after application restart.
+- The frontend form is not yet connected to the backend.
+- Database integration, authentication, and AI services are planned for later classes.
