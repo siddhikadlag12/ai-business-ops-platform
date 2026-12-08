@@ -1,0 +1,312 @@
+
+/* =========================================
+   AI-POWERED BUSINESS OPERATIONS PLATFORM
+   CLASS 4: CSS3 AND RESPONSIVE DESIGN
+========================================= */
+
+/* 1. DESIGN TOKENS */
+:root {
+  --color-primary: #16345a;
+  --color-accent: #149191;
+  --color-bg: #f4f7fb;
+  --color-surface: #ffffff;
+  --color-text: #243247;
+  --color-muted: #52627a;
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+
+  --radius-card: 12px;
+  --border-color: #d8e1ec;
+}
+
+/* 2. BOX MODEL AND RESET */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* 3. TYPOGRAPHY */
+h1 {
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  margin: 0 0 var(--space-3);
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+p {
+  line-height: 1.5;
+}
+
+.status {
+  font-weight: 600;
+}
+
+/* 4. PAGE HEADER */
+.site-header {
+  background: var(--color-primary);
+  color: white;
+  padding: 1rem 5vw;
+}
+
+.brand {
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* 5. NAVIGATION */
+.main-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--color-primary);
+  padding: 1rem 5vw;
+}
+
+.main-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 0.4rem 0.2rem;
+  border-radius: 4px;
+}
+
+.main-nav a:hover {
+  text-decoration: underline;
+}
+
+/* 6. KEYBOARD ACCESSIBILITY */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid #f2b84b;
+  outline-offset: 3px;
+}
+
+/* 7. MAIN PAGE LAYOUT */
+.page-shell {
+  width: min(100% - 2rem, 1100px);
+  margin-inline: auto;
+  padding-block: var(--space-3);
+}
+
+section {
+  margin-bottom: 2rem;
+}
+
+/* 8. DASHBOARD SUMMARY GRID */
+.summary-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.summary-card {
+  min-width: 0;
+  background: var(--color-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: var(--space-2);
+  box-shadow: 0 2px 8px rgba(22, 52, 90, 0.05);
+}
+
+.summary-card h2 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--color-muted);
+}
+
+.metric {
+  margin: 0.25rem 0 0;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+/* 9. FORMS */
+.request-form,
+.sign-in-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-field {
+  width: 100%;
+}
+
+label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #9aa9ba;
+  border-radius: 8px;
+  background: white;
+  color: var(--color-text);
+  font: inherit;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--color-accent);
+}
+
+/* 10. BUTTONS */
+button {
+  border: 0;
+  border-radius: 8px;
+  padding: 0.8rem 1rem;
+  background: var(--color-accent);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(0.92);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* 11. TABLES */
+.table-wrap {
+  overflow-x: auto;
+  background: white;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  margin-top: 1rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid #e4eaf1;
+}
+
+th {
+  background: #edf2f8;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+tbody tr:hover {
+  background: #f7fafc;
+}
+
+/* 12. STATUS LABELS */
+.status {
+  display: inline-block;
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+}
+
+.status-open {
+  background: #e0f2fe;
+  color: #075985;
+}
+
+.status-progress {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-completed {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* 13. FORM FEEDBACK */
+#form-message {
+  color: #166534;
+  font-weight: 600;
+  margin-top: 0.75rem;
+}
+
+/* 14. FOOTER */
+footer {
+  background: var(--color-primary);
+  color: white;
+  text-align: center;
+  padding: 1.25rem;
+  margin-top: 2rem;
+}
+
+/* 15. TABLET RESPONSIVE DESIGN */
+@media (min-width: 600px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 16. DESKTOP RESPONSIVE DESIGN */
+@media (min-width: 1000px) {
+  .summary-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* 17. SMALL SCREEN ADJUSTMENTS */
+@media (max-width: 599px) {
+  .site-header,
+  .main-nav {
+    padding: 1rem;
+  }
+
+  .main-nav {
+    gap: 0.75rem;
+  }
+
+  .page-shell {
+    width: min(100% - 1.5rem, 1100px);
+  }
+
+  button {
+    width: 100%;
+  }
+}
