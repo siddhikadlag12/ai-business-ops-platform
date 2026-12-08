@@ -1,0 +1,27 @@
+
+[
+  {
+    "id": 1,
+    "title": "Laptop not working",
+    "category": "IT Support",
+    "priority": "High",
+    "status": "Open",
+    "requestedBy": "Siddhi"
+  },
+  {
+    "id": 2,
+    "title": "Request for office supplies",
+    "category": "Administration",
+    "priority": "Medium",
+    "status": "In Progress",
+    "requestedBy": "Rahul"
+  },
+  {
+    "id": 3,
+    "title": "Software installation",
+    "category": "IT Support",
+    "priority": "Low",
+    "status": "Closed",
+    "requestedBy": "Priya"
+  }
+]
