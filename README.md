@@ -17,7 +17,7 @@ A beginner-friendly prototype for tracking business operations requests.
 | Add name | Product Owner |
 
 ## Current Class
-Class 6 - Backend Track & Application Architecture
+Class 7 - Backend Models, Services & Validation
 
 ## Backend Architecture
 
@@ -46,10 +46,19 @@ ai-business-ops-platform/
 │   ├── src/
 │   │   ├── main/
 │   │   │   ├── java/com/example/operations_api/
+│   │   │   │   ├── model/
+│   │   │   │   │   ├── User.java
+│   │   │   │   │   └── OperationsRequest.java
+│   │   │   │   ├── service/
+│   │   │   │   │   ├── UserService.java
+│   │   │   │   │   └── RequestService.java
 │   │   │   │   ├── OperationsApiApplication.java
 │   │   │   │   └── HealthController.java
 │   │   │   └── resources/
 │   │   └── test/
+│   │       └── java/com/example/operations_api/
+│   │           ├── OperationsApiApplicationTests.java
+│   │           └── ServiceLayerTests.java
 │   ├── .mvn/
 │   ├── mvnw
 │   ├── mvnw.cmd
@@ -82,7 +91,36 @@ cd backend
 ./mvnw spring-boot:run
 ```
 
-### Current Scope
+### Class 7: Backend Models and Service Layer
+
+#### Model Classes
+- `User.java`: Stores user ID, name, email, and role.
+- `OperationsRequest.java`: Stores request details, priority, status, and requester.
+
+#### Service Classes
+- `UserService.java`: Lists users and finds users by ID.
+- `RequestService.java`: Lists requests and creates new requests.
+
+#### Validation
+- Title, category, and priority are required.
+- Allowed priorities: Low, Medium, High.
+- Invalid input throws `IllegalArgumentException`.
+
+#### Testing
+- `ServiceLayerTests.java`
+- `OperationsApiApplicationTests.java`
+- Total tests: 8
+- Passed: 8
+- Failures: 0
+- Errors: 0
+
+#### Current Scope
+- Services use in-memory ArrayLists.
+- Data is not persisted after application restart.
+- HTTP routes and controllers will be implemented in Class 8.
+- Database integration, authentication, and AI services are planned for later classes.
+
+### Overall Current Scope
 
 The Spring Boot backend runs independently from the existing frontend prototype.
 
