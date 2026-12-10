@@ -16,7 +16,7 @@ A beginner-friendly prototype for tracking business operations requests.
 | Add name | Product Owner |
 
 ## Current Class
-Class 9 - Backend Service Layer, Filtering, Pagination & Error Handling
+Class 10 - Backend Testing & Code Review
 
 ## Backend Architecture
 
@@ -102,6 +102,15 @@ cd backend
 ./mvnw spring-boot:run
 ```
 
+### Run Automated Tests
+
+From the project root:
+
+```bash
+cd backend
+./mvnw test
+```
+
 ### Class 7: Backend Models and Service Layer
 
 #### Model Classes
@@ -115,7 +124,7 @@ cd backend
 #### Validation
 - Title, category, and priority are required.
 - Allowed priorities: Low, Medium, High.
-- Invalid input throws -`IllegalArgumentException`.
+- Invalid input throws `IllegalArgumentException`.
 
 ### Class 8: Backend Routing and Controllers
 
@@ -187,14 +196,68 @@ Example error response:
 }
 ```
 
-#### Testing
-- Maven compilation completed successfully.
+#### Class 9 Testing Results
 - Automated tests: 10
 - Passed: 10
 - Failures: 0
 - Errors: 0
+- Manual API verification included filtering, pagination, validation, creating, retrieving, updating, deleting, malformed JSON, and invalid ID handling.
 
-Manual API verification included filtering, pagination, validation, creating, retrieving, updating, deleting, malformed JSON, and invalid ID handling.
+### Class 10: Backend Testing and Code Review
+
+#### Testing Framework
+- JUnit 5
+- Maven test execution using `./mvnw test`
+
+#### Automated Testing Results
+- Total automated tests: 15
+- Passed: 15
+- Failures: 0
+- Errors: 0
+- Skipped: 0
+- Build result: `BUILD SUCCESS`
+
+#### Service Test Coverage
+The `ServiceLayerTests.java` file covers:
+
+- Listing users.
+- Finding users by ID.
+- Handling missing user IDs.
+- Listing operations requests.
+- Creating a request with default Open status.
+- Rejecting blank request titles.
+- Rejecting invalid priorities.
+- Filtering requests by status.
+- Filtering requests by priority.
+- Combining status and priority filters.
+- Rejecting invalid page numbers.
+- Rejecting limits greater than 50.
+- Returning empty results for pages beyond the available data.
+- Handling missing request IDs.
+
+The `OperationsApiApplicationTests.java` file verifies that the Spring Boot application context loads successfully.
+
+#### Code Review Notes
+
+- Controller delegates business operations to the service layer.
+- Controller does not directly access the repository.
+- Service layer handles validation, filtering, pagination, and business rules.
+- Repository manages in-memory request data.
+- API errors use a consistent `code` and `message` structure.
+- Pagination responses include `items`, `page`, `limit`, `total`, and `totalPages`.
+- Unexpected server errors return a safe error response.
+
+**Improvement identified:**
+- The controller currently creates `RequestService` directly using `new RequestService()`.
+- Spring dependency injection would improve dependency management and testability.
+- This is recorded as a future improvement and has not yet been implemented.
+
+#### Known Limitations
+- Request data is stored in memory and resets after application restart.
+- Database integration is not implemented.
+- Authentication and authorization are not implemented.
+- Frontend integration is not completed.
+- AI services are planned for future development.
 
 ### Overall Current Scope
 
@@ -202,6 +265,8 @@ Manual API verification included filtering, pagination, validation, creating, re
 - REST API CRUD endpoints are implemented for operations requests.
 - Filtering and pagination are implemented.
 - Consistent API error responses are implemented.
+- Automated service tests cover important business rules and edge cases.
+- Code review observations have been documented.
 - Request data is stored in in-memory collections.
 - Data is not persisted after application restart.
 - The frontend is not yet connected to the backend.

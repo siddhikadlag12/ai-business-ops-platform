@@ -114,4 +114,62 @@ class ServiceLayerTests {
                 )
         );
     }
+        @Test
+    void shouldFilterRequestsByPriority() {
+        RequestService service = new RequestService();
+
+        RequestPage result = service.listRequests(
+                new ListRequestsQuery(null, "High", 1, 5)
+        );
+
+        assertEquals(1, result.total());
+        assertEquals("High", result.items().get(0).getPriority());
+    }
+
+    @Test
+    void shouldFilterRequestsByStatusAndPriority() {
+        RequestService service = new RequestService();
+
+        RequestPage result = service.listRequests(
+                new ListRequestsQuery("Open", "High", 1, 5)
+        );
+
+        assertEquals(1, result.total());
+        assertEquals("Open", result.items().get(0).getStatus());
+        assertEquals("High", result.items().get(0).getPriority());
+    }
+
+    @Test
+    void shouldReturnEmptyResultsForPageBeyondEnd() {
+        RequestService service = new RequestService();
+
+        RequestPage result = service.listRequests(
+                new ListRequestsQuery(null, null, 10, 5)
+        );
+
+        assertTrue(result.items().isEmpty());
+        assertEquals(3, result.total());
+    }
+
+    @Test
+    void shouldRejectLimitGreaterThanMaximum() {
+        RequestService service = new RequestService();
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> service.listRequests(
+                        new ListRequestsQuery(null, null, 1, 51)
+                )
+        );
+    }
+
+    @Test
+    void shouldThrowExceptionForMissingRequest() {
+        RequestService service = new RequestService();
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> service.findRequestById(999)
+        );
+    }
 }
