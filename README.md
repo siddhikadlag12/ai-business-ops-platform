@@ -16,17 +16,19 @@ A beginner-friendly prototype for tracking business operations requests.
 | Add name | Product Owner |
 
 ## Current Class
-Class 8 - Backend Routing & Controllers
+Class 9 - Backend Service Layer, Filtering, Pagination & Error Handling
 
 ## Backend Architecture
 
 ### Selected Backend Track
 - Language: Java
-- Framework: Spring Boot 4.0.11-SNAPSHOT
+- Framework: Spring Boot 4.0.10 (temporary; originally specified as 4.0.11-SNAPSHOT)
 - Build Tool: Maven
 - Java Project Version: 21
 - Installed JDK: 23.0.2
 - Port: 8080
+
+**Version note:** Spring Boot 4.0.11-SNAPSHOT was unavailable from the configured public snapshot repository. Version 4.0.10 is being used temporarily so development can continue.
 
 ### Project Structure
 
@@ -46,12 +48,18 @@ ai-business-ops-platform/
 │   │   ├── main/
 │   │   │   ├── java/com/example/operations_api/
 │   │   │   │   ├── controller/
-│   │   │   │   │   ├── RequestController.java
+│   │   │   │   │   └── RequestController.java
+│   │   │   │   ├── dto/
+│   │   │   │   │   ├── ApiError.java
 │   │   │   │   │   ├── CreateRequest.java
+│   │   │   │   │   ├── ListRequestsQuery.java
+│   │   │   │   │   ├── RequestPage.java
 │   │   │   │   │   └── UpdateRequest.java
 │   │   │   │   ├── model/
 │   │   │   │   │   ├── User.java
 │   │   │   │   │   └── OperationsRequest.java
+│   │   │   │   ├── repository/
+│   │   │   │   │   └── RequestRepository.java
 │   │   │   │   ├── service/
 │   │   │   │   │   ├── UserService.java
 │   │   │   │   │   └── RequestService.java
@@ -107,15 +115,7 @@ cd backend
 #### Validation
 - Title, category, and priority are required.
 - Allowed priorities: Low, Medium, High.
-- Invalid input throws `IllegalArgumentException`.
-
-#### Testing
-- `ServiceLayerTests.java`
-- `OperationsApiApplicationTests.java`
-- Total tests: 8
-- Passed: 8
-- Failures: 0
-- Errors: 0
+- Invalid input throws -`IllegalArgumentException`.
 
 ### Class 8: Backend Routing and Controllers
 
@@ -128,7 +128,7 @@ cd backend
 
 | HTTP Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/requests` | Retrieve all requests |
+| GET | `/api/requests` | Retrieve requests |
 | GET | `/api/requests/{id}` | Retrieve a request by ID |
 | POST | `/api/requests` | Create a new request |
 | PUT | `/api/requests/{id}` | Update an existing request |
@@ -142,29 +142,67 @@ cd backend
 - `404 Not Found`: Requested resource does not exist.
 - `500 Internal Server Error`: Unexpected server error.
 
-#### API Testing
-Endpoints were tested using Git Bash and `curl`.
+### Class 9: Service Layer, Filtering, Pagination and Error Handling
 
-Verified scenarios:
-- Retrieve all requests.
-- Retrieve an existing request.
-- Handle a request with an unknown ID.
-- Create a new request.
-- Reject a request with a blank title.
-- Update an existing request.
-- Handle an update with an unknown ID.
-- Reject an invalid priority.
-- Delete an existing request.
-- Verify that a deleted request cannot be retrieved.
-- Verify that the health endpoint remains operational.
+#### Architecture
+- `RequestRepository.java`: Manages the in-memory collection of operations requests.
+- `RequestService.java`: Handles business logic, validation, filtering, pagination, and CRUD operations.
+- `RequestController.java`: Handles HTTP requests and responses.
 
-All 11 verification checks passed.
+The application follows a layered architecture:
+
+`Controller → Service → Repository → Data`
+
+#### New DTO Classes
+- `ListRequestsQuery.java`: Holds filtering and pagination parameters.
+- `ApiError.java`: Provides a consistent error response.
+- `RequestPage.java`: Provides paginated request results and metadata.
+
+#### Filtering and Pagination
+- Filter requests by status.
+- Filter requests by priority.
+- Combine status and priority filters.
+- Default page: 1.
+- Default limit: 5.
+- Maximum limit: 50.
+- Response includes items, page, limit, total, and totalPages.
+
+Example:
+
+`GET /api/requests?status=Open&priority=High&page=1&limit=5`
+
+#### Error Handling
+- Invalid page and limit values return HTTP 400.
+- Invalid status and priority filters return HTTP 400.
+- Missing request IDs return HTTP 404.
+- Malformed JSON and invalid numeric parameters return HTTP 400.
+- Unexpected server errors return a safe HTTP 500 response.
+
+Example error response:
+
+```json
+{
+  "code": "VALIDATION_ERROR",
+  "message": "Invalid priority filter"
+}
+```
+
+#### Testing
+- Maven compilation completed successfully.
+- Automated tests: 10
+- Passed: 10
+- Failures: 0
+- Errors: 0
+
+Manual API verification included filtering, pagination, validation, creating, retrieving, updating, deleting, malformed JSON, and invalid ID handling.
 
 ### Overall Current Scope
 
 - The Spring Boot backend runs independently from the existing frontend prototype.
 - REST API CRUD endpoints are implemented for operations requests.
-- Request data is stored in in-memory ArrayLists.
+- Filtering and pagination are implemented.
+- Consistent API error responses are implemented.
+- Request data is stored in in-memory collections.
 - Data is not persisted after application restart.
-- The frontend form is not yet connected to the backend.
+- The frontend is not yet connected to the backend.
 - Database integration, authentication, and AI services are planned for later classes.

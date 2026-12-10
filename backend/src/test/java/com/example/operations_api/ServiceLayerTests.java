@@ -1,9 +1,12 @@
+
 package com.example.operations_api;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
+import com.example.operations_api.dto.ListRequestsQuery;
+import com.example.operations_api.dto.RequestPage;
 import com.example.operations_api.model.OperationsRequest;
 import com.example.operations_api.model.User;
 import com.example.operations_api.service.RequestService;
@@ -14,16 +17,13 @@ class ServiceLayerTests {
     @Test
     void shouldListUsers() {
         UserService service = new UserService();
-
         assertEquals(2, service.listUsers().size());
     }
 
     @Test
     void shouldFindUserById() {
         UserService service = new UserService();
-
         User user = service.findUserById(1);
-
         assertEquals("Asha Rao", user.getName());
     }
 
@@ -41,7 +41,12 @@ class ServiceLayerTests {
     void shouldListRequests() {
         RequestService service = new RequestService();
 
-        assertEquals(1, service.listRequests().size());
+        RequestPage result = service.listRequests(
+                new ListRequestsQuery(null, null, 1, 5)
+        );
+
+        assertEquals(3, result.total());
+        assertEquals(3, result.items().size());
     }
 
     @Test
@@ -49,15 +54,17 @@ class ServiceLayerTests {
         RequestService service = new RequestService();
 
         OperationsRequest request = service.createRequest(
-                "New laptop",
-                "IT support",
-                "High",
-                "Siddhi"
+                "New laptop", "IT support", "High", "Siddhi"
         );
 
         assertEquals("New laptop", request.getTitle());
         assertEquals("Open", request.getStatus());
-        assertEquals(2, service.listRequests().size());
+
+        RequestPage result = service.listRequests(
+                new ListRequestsQuery(null, null, 1, 5)
+        );
+
+        assertEquals(4, result.total());
     }
 
     @Test
@@ -67,10 +74,7 @@ class ServiceLayerTests {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> service.createRequest(
-                        " ",
-                        "IT support",
-                        "High",
-                        "Siddhi"
+                        " ", "IT support", "High", "Siddhi"
                 )
         );
     }
@@ -82,10 +86,31 @@ class ServiceLayerTests {
         assertThrows(
                 IllegalArgumentException.class,
                 () -> service.createRequest(
-                        "New laptop",
-                        "IT support",
-                        "Urgent",
-                        "Siddhi"
+                        "New laptop", "IT support", "Urgent", "Siddhi"
+                )
+        );
+    }
+
+    @Test
+    void shouldFilterRequestsByStatus() {
+        RequestService service = new RequestService();
+
+        RequestPage result = service.listRequests(
+                new ListRequestsQuery("Open", null, 1, 5)
+        );
+
+        assertEquals(1, result.total());
+        assertEquals("Open", result.items().get(0).getStatus());
+    }
+
+    @Test
+    void shouldRejectInvalidPage() {
+        RequestService service = new RequestService();
+
+        assertThrows(
+                IllegalArgumentException.class,
+                () -> service.listRequests(
+                        new ListRequestsQuery(null, null, 0, 5)
                 )
         );
     }
